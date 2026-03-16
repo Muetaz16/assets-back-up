@@ -1,0 +1,124 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  STAFF
+}
+
+enum AssetStatus {
+  IN_STOCK
+  ASSIGNED
+  MAINTENANCE
+  RETIRED
+  SCRAPPED
+}
+
+model ITUser {
+  id              String            @id @default(uuid())
+  fullName        String
+  email           String            @unique
+  passwordHash    String
+  role            Role              @default(STAFF)
+  createdAt       DateTime          @default(now())
+  assignments     AssetAssignment[] @relation("AssignedBy")
+  auditLogs       AuditLog[]
+}
+
+model Employee {
+  id           String            @id @default(uuid())
+  fullName     String
+  department   String
+  country      String
+  employeeCode String            @unique
+  createdAt    DateTime          @default(now())
+  assignments  AssetAssignment[]
+}
+
+model AssetCategory {
+  id        String  @id @default(uuid())
+  name      String  @unique
+  shortCode String? @unique
+  assets    Asset[]
+}
+
+model Asset {
+  id             String            @id @default(uuid())
+  assetCode      String            @unique
+  categoryId     String
+  category       AssetCategory     @relation(fields: [categoryId], references: [id])
+  brand          String
+  model          String
+  serialNumber   String            @unique
+  specs          String?           @db.Text
+  macAddress     String?
+  purchaseDate   DateTime
+  warrantyExpiry DateTime?
+  status         AssetStatus       @default(IN_STOCK)
+  createdAt      DateTime          @default(now())
+  assignments    AssetAssignment[]
+}
+
+model AssetAssignment {
+  id             String    @id @default(uuid())
+  assetId        String
+  asset          Asset     @relation(fields: [assetId], references: [id], onDelete: Cascade)
+  employeeId     String
+  employee       Employee  @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  assignedDate   DateTime  @default(now())
+  returnDate     DateTime?
+  conditionNotes String?   @db.Text
+  accountable    String?
+  responsible    String?
+  company        String?
+  department     String?
+  unit           String?
+  requestNo      String?
+  assignedById   String
+  assignedBy     ITUser    @relation("AssignedBy", fields: [assignedById], references: [id])
+  createdAt      DateTime  @default(now())
+}
+
+model AuditLog {
+  id          String   @id @default(uuid())
+  action      String
+  performedById String
+  performedBy ITUser   @relation(fields: [performedById], references: [id])
+  entityType  String
+  entityId    String
+  timestamp   DateTime @default(now())
+}
+
+model AssetRequest {
+  id              String        @id @default(uuid())
+  requestNumber   String        @unique
+  receiveDate     DateTime      @default(now())
+  recipientName   String
+  unit            String
+  department      String
+  site            String
+  items           RequestItem[]
+  status          String        @default("PENDING")
+  createdAt       DateTime      @default(now())
+}
+
+model RequestItem {
+  id              String       @id @default(uuid())
+  requestId       String
+  request         AssetRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  itemDescription String
+  unit            String
+  requestedQty    Int
+  receivedQty     Int?
+  isAsset         Boolean      @default(true)
+  remarks         String?
+}
