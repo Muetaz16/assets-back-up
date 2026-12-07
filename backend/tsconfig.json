@@ -21,6 +21,9 @@
   ],
   "exclude": [
     "node_modules",
-    "dist"
+    "dist",
+    "src/seed-docs.ts",
+    "src/services/document.service.ts",
+    "src/controllers/document.controller.ts"
   ]
 }

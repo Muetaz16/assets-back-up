@@ -1,83 +1,67 @@
 import { Request, Response } from 'express';
-import * as assetService from '../services/asset.service.js';
-import { z } from 'zod';
+import { AssetService } from '../services/asset.service.js';
+import { assetCreateSchema, assetUpdateSchema } from '../schemas/asset.schema.js';
 import { AuthRequest } from '../middleware/auth.middleware.js';
+import { catchAsync, AppError } from '../utils/errorHandler.js';
 
-const assetSchema = z.object({
-    assetCode: z.preprocess((val) => val === '' ? undefined : val, z.string().optional()),
-    categoryName: z.string().min(1),
-    brand: z.string().min(1),
-    model: z.string().min(1),
-    serialNumber: z.string().min(1),
-    specs: z.preprocess((val) => val === '' ? null : val, z.string().nullable().optional()),
-    macAddress: z.preprocess((val) => val === '' ? null : val, z.string().nullable().optional()),
-    purchaseDate: z.string().pipe(z.coerce.date()),
-    warrantyExpiry: z.preprocess((val) => val === '' ? null : val, z.union([z.string().pipe(z.coerce.date()), z.date()]).nullable().optional()),
-    status: z.enum(['IN_STOCK', 'ASSIGNED', 'MAINTENANCE', 'RETIRED']).optional(),
+export const getAssets = catchAsync(async (req: Request, res: Response) => {
+    const filters = {
+        categoryId: req.query.categoryId as string,
+        status: req.query.status as any,
+        department: req.query.department as string,
+        officeId: req.query.officeId as string,
+        companyId: req.query.companyId as string,
+        search: req.query.search as string,
+        skip: req.query.skip,
+        take: req.query.take,
+    };
+    const result = await AssetService.getAllAssets(filters);
+    res.json(result);
 });
 
-export const getAssets = async (req: Request, res: Response) => {
-    try {
-        const filters = {
-            categoryId: req.query.categoryId as string,
-            status: req.query.status as any,
-            search: req.query.search as string,
-            skip: req.query.skip,
-            take: req.query.take,
-        };
-        const result = await assetService.getAllAssets(filters);
-        res.json(result);
-    } catch (error) {
-        res.status(500).json({ message: 'Error fetching assets' });
-    }
-};
+export const createAsset = catchAsync(async (req: AuthRequest, res: Response) => {
+    const data = assetCreateSchema.parse(req.body);
+    const asset = await AssetService.createAsset(data, req.user!.id);
+    res.status(201).json(asset);
+});
 
-export const createAsset = async (req: AuthRequest, res: Response) => {
-    try {
-        const data = assetSchema.parse(req.body);
-        const asset = await assetService.createAsset(data, req.user!.id);
-        res.status(201).json(asset);
-    } catch (error) {
-        if (error instanceof z.ZodError) {
-            console.error('Asset Validation Error:', error.errors);
-            return res.status(400).json({ errors: error.errors });
-        }
-        console.error('Error creating asset:', error);
-        res.status(500).json({ message: 'Error creating asset' });
-    }
-};
+export const updateAsset = catchAsync(async (req: AuthRequest, res: Response) => {
+    const { id } = req.params;
+    const data = assetUpdateSchema.parse(req.body);
+    const asset = await AssetService.updateAsset(id, data);
+    res.json(asset);
+});
 
-export const updateAsset = async (req: AuthRequest, res: Response) => {
-    try {
-        const { id } = req.params;
-        const data = assetSchema.partial().parse(req.body);
-        const asset = await assetService.updateAsset(id, data);
-        res.json(asset);
-    } catch (error) {
-        if (error instanceof z.ZodError) {
-            return res.status(400).json({ errors: error.errors });
-        }
-        res.status(500).json({ message: 'Error updating asset' });
-    }
-};
+export const deleteAsset = catchAsync(async (req: AuthRequest, res: Response) => {
+    const { id } = req.params;
+    await AssetService.deleteAsset(id);
+    res.status(204).send();
+});
 
-export const deleteAsset = async (req: AuthRequest, res: Response) => {
-    try {
-        const { id } = req.params;
-        await assetService.deleteAsset(id);
-        res.status(204).send();
-    } catch (error: any) {
-        res.status(400).json({ message: error.message || 'Error deleting asset' });
-    }
-};
+export const bulkCreateAssets = catchAsync(async (req: AuthRequest, res: Response) => {
+    const { assets } = req.body;
+    if (!Array.isArray(assets)) throw new AppError('Expected an array of assets', 400);
 
-export const getAssetPublic = async (req: Request, res: Response) => {
-    try {
-        const { id } = req.params;
-        const asset = await assetService.getAssetById(id);
-        if (!asset) return res.status(404).json({ message: 'Asset not found' });
-        res.json(asset);
-    } catch (error) {
-        res.status(500).json({ message: 'Error fetching asset' });
-    }
-};
+    const results = await AssetService.bulkCreateAssets(assets, req.user!.id);
+    res.json(results);
+});
+
+export const getAssetPublic = catchAsync(async (req: Request, res: Response) => {
+    const { id } = req.params;
+    const asset = await AssetService.getAssetById(id);
+    if (!asset) throw new AppError('Asset not found', 404);
+    res.json(asset);
+});
+
+export const getQRCode = catchAsync(async (req: Request, res: Response) => {
+    const { id } = req.params;
+    const asset = await AssetService.getAssetById(id);
+    if (!asset) throw new AppError('Asset not found', 404);
+
+    const { generateQRCodeDataURL } = await import('../utils/qr.js');
+    // Encode the public view URL
+    const publicUrl = `${process.env.FRONTEND_URL || 'http://localhost:5170'}/asset/${id}`;
+    const qrCode = await generateQRCodeDataURL(publicUrl);
+
+    res.json({ qrCode });
+});

@@ -1,43 +1,449 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-50: #f0f9ff;
-  --color-brand-100: #e0f2fe;
-  --color-brand-200: #bae6fd;
-  --color-brand-300: #7dd3fc;
-  --color-brand-400: #38bdf8;
-  --color-brand-500: #0ea5e9;
-  --color-brand-600: #0284c7;
-  --color-brand-700: #0369a1;
-  --color-brand-800: #075985;
-  --color-brand-900: #0c4a6e;
-  --color-brand-950: #082f49;
+  /* Redefine brand and accent colors to user's luxury palette */
+  --color-brand-50: #fcf9f5;
+  --color-brand-100: #f7f0e6;
+  --color-brand-200: #eddcc7;
+  --color-brand-300: #d4aa80; /* Sand Gold */
+  --color-brand-400: #c5966b;
+  --color-brand-500: #aa7a51; /* Warm Copper Gold */
+  --color-brand-600: #8c5d37;
+  --color-brand-700: #744a2b;
+  --color-brand-800: #5a351d;
+  --color-brand-900: #432412;
+  --color-brand-950: #221006;
+
+  /* Redefine indigo accents to gold accents */
+  --color-indigo-50: var(--border-divider);
+  --color-indigo-100: var(--border-divider);
+  --color-indigo-200: var(--border-divider);
+  --color-indigo-300: var(--border-divider);
+  --color-indigo-400: var(--accent-color);
+  --color-indigo-500: var(--accent-color);
+  --color-indigo-600: var(--key-text);
+  --color-indigo-700: var(--key-text);
+  --color-indigo-800: var(--key-text);
+  --color-indigo-900: var(--key-text);
+  --color-indigo-950: var(--key-text);
+}
+
+:root {
+  /* --- Whiter Mode (Light Theme) --- */
+  --canvas-backdrop: #faf8f6;
+  --primary-container: #ffffff;
+  --key-text: #541c2c;
+  --body-text: #1e293b;
+  --border-divider: rgba(84, 28, 44, 0.08);
+  --theme-badge-bg: #541c2c;
+  --theme-badge-text: #ffffff;
+
+  --accent-color: #aa7a51;
+  
+  --sidebar-bg: #ffffff;
+  --sidebar-border: rgba(84, 28, 44, 0.08);
+  
+  --input-bg: #faf8f6;
+  --input-border: rgba(84, 28, 44, 0.12);
+  --input-text: #1e293b;
+  
+  --btn-primary-bg: #541c2c;
+  --btn-primary-text: #ffffff;
+  --btn-primary-hover: #3b101c;
+  
+  --btn-secondary-bg: #ffffff;
+  --btn-secondary-text: #541c2c;
+  --btn-secondary-border: rgba(84, 28, 44, 0.15);
+  --btn-secondary-hover: #faf8f6;
+}
+
+body.dark-theme {
+  /* --- Dark Mode (Majestic Luxury Theme) --- */
+  --canvas-backdrop: #150509;
+  --primary-container: #1e060d;
+  --key-text: #e3c4a2;
+  --body-text: rgba(227, 196, 162, 0.7);
+  --border-divider: rgba(227, 196, 162, 0.15);
+  --theme-badge-bg: #aa7a51;
+  --theme-badge-text: #300a15;
+
+  --accent-color: #d4aa80;
+  
+  --sidebar-bg: #1e060d;
+  --sidebar-border: rgba(227, 196, 162, 0.15);
+  
+  --input-bg: #150509;
+  --input-border: rgba(227, 196, 162, 0.2);
+  --input-text: #e3c4a2;
+  
+  --btn-primary-bg: #aa7a51;
+  --btn-primary-text: #300a15;
+  --btn-primary-hover: #c5966b;
+  
+  --btn-secondary-bg: #1e060d;
+  --btn-secondary-text: #e3c4a2;
+  --btn-secondary-border: rgba(227, 196, 162, 0.2);
+  --btn-secondary-hover: #300a15;
+}
+
+@layer utilities {
+  .iph-gradient {
+    background: linear-gradient(135deg, var(--accent-color) 0%, var(--key-text) 100%) !important;
+  }
 }
 
 @utility btn {
-  @apply inline-flex items-center justify-center px-4 py-2 rounded-md font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none;
+  @apply inline-flex items-center justify-center px-6 py-3 rounded-2xl font-bold transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none active:scale-95;
 }
 
 @utility btn-primary {
-  @apply bg-brand-600 text-white hover:bg-brand-700 focus:ring-brand-500;
+  background-color: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+  transition: all 0.3s ease !important;
+
+  &:hover {
+    background-color: var(--btn-primary-hover) !important;
+    box-shadow: 0 10px 20px rgba(84, 28, 44, 0.15) !important;
+  }
+}
+body.dark-theme .btn-primary:hover {
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5) !important;
 }
 
 @utility btn-secondary {
-  @apply bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 focus:ring-slate-500;
-}
+  background-color: var(--btn-secondary-bg) !important;
+  color: var(--btn-secondary-text) !important;
+  border: 1px solid var(--btn-secondary-border) !important;
+  transition: all 0.3s ease !important;
 
-@utility btn-danger {
-  @apply bg-red-600 text-white hover:bg-red-700 focus:ring-red-500;
+  &:hover {
+    background-color: var(--btn-secondary-hover) !important;
+  }
 }
 
 @utility card {
-  @apply bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden;
+  background-color: var(--primary-container) !important;
+  border: 1px solid var(--border-divider) !important;
+  border-radius: 2rem !important;
+  box-shadow: 0 10px 30px rgba(84, 28, 44, 0.02) !important;
+  overflow: hidden !important;
+  transition: all 0.3s ease !important;
+}
+
+.card.overflow-y-auto {
+  overflow: auto !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+body.dark-theme .card {
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45) !important;
 }
 
 @utility input {
-  @apply block w-full px-3 py-2 bg-white border border-slate-300 rounded-md text-sm shadow-sm placeholder-slate-400 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500;
+  display: block !important;
+  width: 100% !important;
+  padding: 0.875rem 1.25rem !important;
+  background-color: var(--input-bg) !important;
+  border: 1px solid var(--input-border) !important;
+  border-radius: 1rem !important;
+  font-size: 0.875rem !important;
+  color: var(--input-text) !important;
+  transition: all 0.3s ease !important;
+
+  &:focus {
+    outline: none !important;
+    border-color: var(--accent-color) !important;
+    box-shadow: 0 0 0 2px var(--border-divider) !important;
+  }
 }
 
 body {
-  @apply bg-slate-50 text-slate-900 antialiased;
+  background-color: var(--canvas-backdrop) !important;
+  color: var(--body-text) !important;
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease !important;
+}
+
+/* Global Theme-Adaptive Color Overrides for instantaneous conversion of hardcoded utility classes */
+.bg-white {
+  background-color: var(--primary-container) !important;
+}
+
+.bg-slate-50 {
+  background-color: var(--input-bg) !important;
+}
+
+.bg-slate-100 {
+  background-color: var(--canvas-backdrop) !important;
+}
+
+.bg-slate-200 {
+  background-color: var(--border-divider) !important;
+}
+
+.bg-indigo-50 {
+  background-color: var(--border-divider) !important;
+}
+
+.text-slate-900,
+.text-slate-800 {
+  color: var(--key-text) !important;
+}
+
+.text-slate-700 {
+  color: var(--body-text) !important;
+}
+
+.text-slate-600,
+.text-slate-500,
+.text-slate-400 {
+  color: var(--body-text) !important;
+  opacity: 0.85;
+}
+
+.text-indigo-900,
+.text-indigo-700,
+.text-indigo-600 {
+  color: var(--key-text) !important;
+}
+
+.border-slate-100,
+.border-slate-200 {
+  border-color: var(--border-divider) !important;
+}
+
+/* Redirect hardcoded #F8FAFC background classes to dynamic canvas backdrop */
+.bg-\[\#F8FAFC\] {
+  background-color: var(--canvas-backdrop) !important;
+}
+
+/* Theme-adaptive status badges & accents */
+.bg-emerald-600, 
+.bg-emerald-500,
+.bg-purple-600, 
+.bg-purple-500,
+.bg-violet-600,
+.bg-violet-500 {
+  background-color: var(--accent-color) !important;
+  color: var(--primary-container) !important;
+}
+
+.hover\:bg-emerald-700:hover, 
+.hover\:bg-emerald-600:hover,
+.hover\:bg-purple-700:hover, 
+.hover\:bg-purple-600:hover,
+.hover\:bg-violet-700:hover,
+.hover\:bg-violet-600:hover {
+  background-color: var(--key-text) !important;
+}
+
+.shadow-emerald-100, 
+.shadow-emerald-200,
+.shadow-purple-100, 
+.shadow-purple-200,
+.shadow-violet-100, 
+.shadow-violet-200 {
+  box-shadow: 0 10px 30px rgba(84, 28, 44, 0.05) !important;
+}
+body.dark-theme .shadow-emerald-100 {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Dynamic theme badges */
+.bg-emerald-100, 
+.bg-purple-100,
+.bg-violet-100,
+.bg-blue-100,
+.bg-amber-100 {
+  background-color: var(--theme-badge-bg) !important;
+  border: 1px solid var(--border-divider) !important;
+}
+.bg-emerald-100 *,
+.bg-purple-100 *,
+.bg-violet-100 *,
+.bg-blue-100 *,
+.bg-amber-100 * {
+  color: var(--theme-badge-text) !important;
+}
+
+.text-emerald-700, 
+.text-purple-700,
+.text-violet-700,
+.text-blue-700,
+.text-blue-600,
+.text-amber-700 {
+  color: var(--theme-badge-text) !important;
+}
+
+/* Custom Scrollbar styled dynamically */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent-color);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--key-text);
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(0.95); }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* RTL Support Infrastructure */
+[dir="rtl"] {
+  text-align: right;
+}
+
+[dir="rtl"] .ml-auto {
+  margin-right: auto;
+  margin-left: initial;
+}
+
+[dir="rtl"] .mr-auto {
+  margin-left: auto;
+  margin-right: initial;
+}
+
+/* --- Semantic Theme-Adaptive Columns --- */
+.my-sticky-col {
+  background-color: #ffffff !important;
+  color: #1e293b !important;
+  border-right: 1px solid rgba(84, 28, 44, 0.08) !important;
+  transition: all 0.3s ease !important;
+}
+
+body.dark-theme .my-sticky-col {
+  background-color: rgba(48, 10, 21, 0.95) !important;
+  color: #e3c4a2 !important;
+  border-right: 2px solid rgba(227, 196, 162, 0.2) !important;
+}
+
+/* --- Accent Highlight Cards (Pastels in Light, Glowing in Dark) --- */
+.my-accent-blue {
+  background-color: rgba(59, 130, 246, 0.08) !important;
+  color: #2563eb !important;
+}
+
+body.dark-theme .my-accent-blue {
+  background-color: rgba(30, 58, 138, 0.3) !important;
+  color: #93c5fd !important;
+}
+
+.my-accent-gold {
+  background-color: rgba(245, 158, 11, 0.08) !important;
+  color: #d97706 !important;
+}
+
+body.dark-theme .my-accent-gold {
+  background-color: rgba(120, 53, 4, 0.3) !important;
+  color: #fbbf24 !important;
+}
+
+/* --- Adaptive Dashboard Insight Cards --- */
+.my-insight-card {
+  background: #faf8f6 !important;
+  border: 1px solid rgba(84, 28, 44, 0.1) !important;
+  box-shadow: 0 10px 40px rgba(84, 28, 44, 0.04) !important;
+  transition: all 0.3s ease !important;
+}
+
+body.dark-theme .my-insight-card {
+  background: linear-gradient(135deg, #1e060d 0%, #300a15 100%) !important;
+  border: 1px solid rgba(227, 196, 162, 0.15) !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* --- Glassmorphic Top Navbar & Headers --- */
+.my-top-bar {
+  background: rgba(255, 255, 255, 0.8) !important;
+  backdrop-filter: blur(12px) !important;
+  border-bottom: 1px solid rgba(84, 28, 44, 0.08) !important;
+  transition: all 0.3s ease !important;
+}
+
+body.dark-theme .my-top-bar {
+  background: rgba(30, 6, 13, 0.8) !important;
+  backdrop-filter: blur(12px) !important;
+  border-bottom: 1px solid rgba(227, 196, 162, 0.15) !important;
+}
+
+/* --- Theme-Adaptive Filter Cards --- */
+.my-filter-card {
+  background-color: rgba(255, 255, 255, 0.4) !important;
+  backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(84, 28, 44, 0.08) !important;
+  box-shadow: 0 10px 30px rgba(84, 28, 44, 0.02) !important;
+  transition: all 0.3s ease !important;
+}
+
+body.dark-theme .my-filter-card {
+  background-color: rgba(30, 6, 13, 0.45) !important;
+  backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(227, 196, 162, 0.1) !important;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* --- Flagship Hero Banner (Deep Burgundy / Majestic Dark Chocolate) --- */
+.my-hero-banner {
+  background: linear-gradient(135deg, #541c2c 0%, #aa7a51 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 20px 40px rgba(84, 28, 44, 0.12) !important;
+  transition: all 0.3s ease !important;
+}
+
+body.dark-theme .my-hero-banner {
+  background: linear-gradient(135deg, #300a15 0%, #1e060d 100%) !important;
+  border: 1px solid rgba(227, 196, 162, 0.15) !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* --- Theme-Adaptive Letter Avatars --- */
+.my-avatar {
+  background-color: rgba(84, 28, 44, 0.08) !important;
+  color: #541c2c !important;
+  transition: all 0.3s ease !important;
+}
+
+body.dark-theme .my-avatar {
+  background-color: rgba(227, 196, 162, 0.15) !important;
+  color: #e3c4a2 !important;
+}
+
+/* --- Sleek Custom Glass Scrollbar --- */
+@utility custom-scrollbar {
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: rgba(84, 28, 44, 0.15) !important;
+    border-radius: 9999px;
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background: rgba(84, 28, 44, 0.3) !important;
+  }
+}
+
+body.dark-theme .custom-scrollbar {
+  &::-webkit-scrollbar-thumb {
+    background: rgba(227, 196, 162, 0.15) !important;
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background: rgba(227, 196, 162, 0.3) !important;
+  }
 }

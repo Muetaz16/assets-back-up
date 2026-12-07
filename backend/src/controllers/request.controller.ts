@@ -1,107 +1,155 @@
 import { Response } from 'express';
-import * as requestService from '../services/request.service.js';
+import { RequestService } from '../services/request.service.js';
 import { AuthRequest } from '../middleware/auth.middleware.js';
-import { z } from 'zod';
+import { requestSchema } from '../schemas/request.schema.js';
 import { generateRequestFormWord } from '../utils/word.js';
+import { catchAsync, AppError } from '../utils/errorHandler.js';
 
-const requestItemSchema = z.object({
-    itemDescription: z.string().min(1),
-    unit: z.string().min(1),
-    requestedQty: z.coerce.number().int().positive(),
-    receivedQty: z.coerce.number().int().optional().nullable(),
-    isAsset: z.boolean().optional().default(true),
-    remarks: z.string().optional().nullable(),
+export const getRequests = catchAsync(async (req: AuthRequest, res: Response) => {
+    const user = req.user as any;
+    const { role, departmentId, id } = user;
+    let filters: any = {};
+
+    if (user.canViewAssets || role === 'ADMIN' || role === 'ASSET_MANAGER') {
+        filters = {};
+    } else if (user.canApproveAsOOSD) {
+        filters = { status: { in: ['PENDING_OOSD_APPROVAL', 'APPROVED'] } };
+    } else if (role === 'HEAD_DIRECTOR') {
+        filters = { status: { in: ['PENDING_OOSD_APPROVAL', 'APPROVED'] } };
+    } else if (user.canApproveAsDeptHead || role === 'DEPT_HEAD') {
+        filters = {
+            OR: [
+                { requesterId: id },
+                { departmentId: departmentId }
+            ]
+        };
+    } else {
+        filters.requesterId = id;
+    }
+
+    const requests = await RequestService.getAllRequests(filters);
+    res.json(requests);
 });
 
-const requestSchema = z.object({
-    recipientName: z.string().min(1),
-    unit: z.string().min(1),
-    department: z.string().min(1),
-    site: z.string().min(1),
-    receiveDate: z.string().pipe(z.coerce.date()).optional(),
-    items: z.array(requestItemSchema).min(1),
-    status: z.string().optional(),
+export const createRequest = catchAsync(async (req: AuthRequest, res: Response) => {
+    const data = requestSchema.parse(req.body);
+    const { role, id } = req.user!;
+    
+    let initialStatus = 'PENDING_DEPT_APPROVAL';
+    if (role === 'ADMIN') {
+        initialStatus = 'APPROVED';
+    } else if (role === 'ASSET_MANAGER') {
+        initialStatus = 'PENDING_OOSD_APPROVAL';
+    } else if (role === 'DEPT_HEAD') {
+        initialStatus = 'PENDING_IT_APPROVAL';
+    }
+
+    const requesterOrg = req.user as any;
+
+    const request = await RequestService.createRequest({
+        ...data,
+        status: initialStatus,
+        requesterId: id,
+        groupId: requesterOrg.groupId || data.groupId,
+        departmentId: requesterOrg.departmentId || data.departmentId,
+        unitId: requesterOrg.unitId || data.unitId,
+        department: requesterOrg.department || data.department,
+        unit: requesterOrg.unit || data.unit,
+    });
+    res.status(201).json(request);
 });
 
-export const getRequests = async (req: AuthRequest, res: Response) => {
-    try {
-        const requests = await requestService.getAllRequests();
-        res.json(requests);
-    } catch (error) {
-        console.error('Fetch Requests Error:', error);
-        res.status(500).json({ message: 'Error fetching requests' });
-    }
-};
+export const getRequest = catchAsync(async (req: AuthRequest, res: Response) => {
+    const { id } = req.params;
+    const request = await RequestService.getRequestById(id);
+    if (!request) throw new AppError('Request not found', 404);
+    res.json(request);
+});
 
-export const createRequest = async (req: AuthRequest, res: Response) => {
-    try {
-        const data = requestSchema.parse(req.body);
-        const request = await requestService.createRequest(data);
-        res.status(201).json(request);
-    } catch (error) {
-        if (error instanceof z.ZodError) {
-            return res.status(400).json({ errors: error.errors });
+export const updateRequest = catchAsync(async (req: AuthRequest, res: Response) => {
+    const { id } = req.params;
+    const data = requestSchema.partial().parse(req.body);
+    const request = await RequestService.updateRequest(id, data);
+    res.json(request);
+});
+
+export const deleteRequest = catchAsync(async (req: AuthRequest, res: Response) => {
+    const { id } = req.params;
+    await RequestService.deleteRequest(id);
+    res.status(204).send();
+});
+
+export const approveRequest = catchAsync(async (req: AuthRequest, res: Response) => {
+    const { id } = req.params;
+    const user = req.user as any;
+    const request = await RequestService.getRequestById(id);
+
+    if (!request) throw new AppError('Request not found', 404);
+
+    let nextStatus = request.status;
+    if ((user.canApproveAsDeptHead || user.role === 'DEPT_HEAD') && request.status === 'PENDING_DEPT_APPROVAL') {
+        if (user.departmentId !== (request as any).departmentId) {
+            throw new AppError('You can only approve requests from your own department', 403);
         }
-        console.error('Create Request Error:', error);
-        res.status(500).json({ message: 'Error creating request' });
+        nextStatus = 'PENDING_OOSD_APPROVAL';
+    } else if ((user.canApproveAsOOSD || user.role === 'OOSD' || user.role === 'ADMIN') && (request.status === 'PENDING_OOSD_APPROVAL' || request.status === 'PENDING_DIRECTOR_APPROVAL')) {
+        nextStatus = 'APPROVED';
+    } else {
+        throw new AppError('You do not have permission to approve this request in its current state', 403);
     }
-};
 
-export const getRequest = async (req: AuthRequest, res: Response) => {
-    try {
-        const { id } = req.params;
-        const request = await requestService.getRequestById(id);
-        if (!request) {
-            return res.status(404).json({ message: 'Request not found' });
-        }
-        res.json(request);
-    } catch (error) {
-        res.status(500).json({ message: 'Error fetching request' });
+    const updated = await RequestService.updateRequest(id, { status: nextStatus });
+    res.json(updated);
+});
+
+export const rejectRequest = catchAsync(async (req: AuthRequest, res: Response) => {
+    const { id } = req.params;
+    const user = req.user as any;
+    const request = await RequestService.getRequestById(id);
+
+    if (!request) throw new AppError('Request not found', 404);
+
+    const isDeptHeadTurn = (user.canApproveAsDeptHead || user.role === 'DEPT_HEAD') && request.status === 'PENDING_DEPT_APPROVAL' && user.departmentId === (request as any).departmentId;
+    const isITTurn = (user.canApproveAsAssetManager || user.role === 'ASSET_MANAGER' || user.role === 'ADMIN') && request.status === 'PENDING_IT_APPROVAL';
+    const isOOSDTurn = (user.canApproveAsOOSD || user.role === 'OOSD' || user.role === 'ADMIN') && (request.status === 'PENDING_OOSD_APPROVAL' || request.status === 'PENDING_DIRECTOR_APPROVAL');
+
+    if (isDeptHeadTurn || isITTurn || isOOSDTurn) {
+        const updated = await RequestService.updateRequest(id, { status: 'REJECTED' });
+        res.json(updated);
+    } else {
+        throw new AppError('You do not have permission to reject this request', 403);
     }
-};
+});
 
-export const updateRequest = async (req: AuthRequest, res: Response) => {
-    try {
-        const { id } = req.params;
-        const data = requestSchema.partial().parse(req.body);
-        const request = await requestService.updateRequest(id, data);
-        res.json(request);
-    } catch (error) {
-        if (error instanceof z.ZodError) {
-            return res.status(400).json({ errors: error.errors });
-        }
-        console.error('Update Request Error:', error);
-        res.status(500).json({ message: 'Error updating request' });
+export const exportWord = catchAsync(async (req: AuthRequest, res: Response) => {
+    const id = req.params.id;
+    const request = await RequestService.getRequestById(id);
+
+    if (!request) throw new AppError('Request not found', 404);
+
+    const buffer = await generateRequestFormWord(request);
+    const filename = `${request.requestNumber}.docx`;
+    res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+    res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+    res.send(buffer);
+});
+
+export const exportBuyingList = catchAsync(async (req: AuthRequest, res: Response) => {
+    const id = req.params.id;
+    const request = await RequestService.getRequestById(id);
+
+    if (!request) throw new AppError('Request not found', 404);
+
+    const buyingItems = (request.items as any[]).filter(item => item.isInStock === false);
+    if (buyingItems.length === 0) {
+        throw new AppError('No items to buy in this request', 400);
     }
-};
 
-export const deleteRequest = async (req: AuthRequest, res: Response) => {
-    try {
-        const { id } = req.params;
-        await requestService.deleteRequest(id);
-        res.status(204).send();
-    } catch (error) {
-        res.status(500).json({ message: 'Error deleting request' });
-    }
-};
+    const buyingRequest = { ...request, items: buyingItems };
+    const buffer = await generateRequestFormWord(buyingRequest);
 
-export const exportWord = async (req: AuthRequest, res: Response) => {
-    try {
-        const id = req.params.id;
-        const request = await requestService.getRequestById(id);
-
-        if (!request) {
-            return res.status(404).send('Request not found');
-        }
-
-        const buffer = await generateRequestFormWord(request);
-
-        const filename = `${request.requestNumber}.docx`;
-        res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
-        res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
-        res.send(buffer);
-    } catch (error) {
-        console.error('Word export error:', error);
-        res.status(500).send('Error generating Word document');
-    }
-};
+    const filename = `BUYING_LIST_${request.requestNumber}.docx`;
+    res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+    res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+    res.send(buffer);
+});

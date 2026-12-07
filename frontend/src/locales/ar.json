@@ -1,0 +1,492 @@
+{
+  "common": {
+    "dashboard": "لوحة القيادة",
+    "assets": "الأصول",
+    "employees": "الموظفين",
+    "assignments": "التكليفات",
+    "requests": "طلبات الأصول",
+    "reports": "التقارير",
+    "organization": "المؤسسة",
+    "users": "إدارة المستخدمين",
+    "archive": "أرشيف الوثائق",
+    "store": "المخزن / التوريدات",
+    "maintenance": "الصيانة",
+    "author": "صاحب الوثيقة / الكاتب",
+    "author_placeholder": "أدخل اسم الكاتب...",
+    "doc_title": "عنوان الوثيقة",
+    "doc_title_placeholder": "أدخل عنوان الوثيقة...",
+    "doc_type": "وصف الاصل",
+    "select_type": "اختر وصف الاصل",
+    "office": "المكتب",
+    "department": "القسم",
+    "unit": "الوحدة",
+    "optional": "(اختياري)",
+    "generate_code": "توليد كود جديد",
+    "logout": "تسجيل الخروج",
+    "search": "بحث...",
+    "main": "الرئيسي",
+    "global_search": "بحث شامل...",
+    "vehicles": "المركبات والصيانة",
+    "add": "إضافة",
+    "edit": "تعديل",
+    "delete": "حذف",
+    "cancel": "إلغاء",
+    "save": "حفظ",
+    "loading": "جاري التحميل...",
+    "actions": "إجراءات",
+    "status": "الحالة",
+    "active": "نشط",
+    "error_occurred": "حدث خطأ ما",
+    "management": "إدارة",
+    "asset_management": "إدارة الأصول",
+    "staff_only": "للموظفين فقط",
+    "asset_management_title": "نظام OSSD"
+  },
+  "login": {
+    "title": "نظام OSSD",
+    "subtitle": "سجل الدخول لإدارة أصول الشركة",
+    "email_label": "البريد الإلكتروني",
+    "email_placeholder": "أدخل بريدك الإلكتروني",
+    "password_label": "كلمة المرور",
+    "password_placeholder": "••••••••",
+    "sign_in": "تسجيل الدخول",
+    "staff_only": "لموظفي قسم تقنية المعلومات فقط",
+    "success": "تم تسجيل الدخول بنجاح",
+    "error": "فشل تسجيل الدخول"
+  },
+  "dashboard": {
+    "title": "لوحة تحكم الأصول التقنية",
+    "total_assets": "إجمالي الأصول",
+    "in_stock": "في المخزن",
+    "assigned": "اصل مستخدم",
+    "maintenance": "صيانة",
+    "system_dashboard": "لوحة تحكم النظام",
+    "dashboard_overview": "نظرة عامة على لوحة القيادة",
+    "welcome_prefix": "مرحباً، ",
+    "welcome_full_access": "إليك أحدث نظرة عامة على البنية التحتية لتكنولوجيا المعلومات والمهام الأخيرة.",
+    "welcome_limited_access": "تتبع طلبات الأصول الخاصة بك وابق على اطلاع بآخر الأنشطة التنظيمية.",
+    "create_request": "إنشاء طلب",
+    "recent_assignments": "التكليفات الأخيرة",
+    "recent_activities": "الأنشطة الأخيرة",
+    "asset_code": "رقم الاصل",
+    "employee": "الموظف",
+    "date": "التاريخ",
+    "system_status": "حالة النظام",
+    "process_tracking": "حالة المعالجة والتتبع",
+    "network_status": "حالة الشبكة",
+    "db_sync": "تزامن قاعدة البيانات",
+    "approval_service": "خدمة الموافقة",
+    "need_assistance": "هل تحتاج لمساعدة؟",
+    "assistance_text": "إذا كانت لديك أي مشاكل مع أصول تكنولوجيا المعلومات أو الطلبات الخاصة بك، يرجى الاتصال بفريق دعم تكنولوجيا المعلومات مباشرة.",
+    "contact_it": "الاتصال بدعم تكنولوجيا المعلومات",
+    "no_activities": "ستظهر طلباتك وأنشطتك الأخيرة هنا.",
+    "view_history": "عرض سجل الطلبات",
+    "welcome_header": "مرحباً بكم في نظام OSSD",
+    "loading_experience": "جاري تحميل التجربة...",
+    "system_label": "نظام أصول OSSD",
+    "banner_desc_admin": "راقب محفظة أصول مؤسستك، وتتبع الحركات، وإدارة مستندات التوريد، كل ذلك في مكان واحد.",
+    "banner_desc_user": "الوصول إلى أدواتك وطلباتك ومعداتك الشخصية المسندة من لوحة القيادة الخاصة بك.",
+    "latest_update": "آخر تحديث للأصول",
+    "live_updates_from_system": "تحديثات مباشرة من النظام",
+    "monitoring_subtitle": "فحص سلامة بنية النظام والمراقبة الحية.",
+    "stable": "مستقر",
+    "activity_type": "وصف الاصل",
+    "details": "تفاصيل النشاط"
+  },
+  "assets": {
+    "title": "جرد الأصول",
+    "search_placeholder": "البحث حسب الكود، وصف الاصل، كود الحساب، الرقم التسلسلي...",
+    "filter": "تصفية",
+    "export_excel": "تصدير إلى Excel",
+    "add_new_asset": "إضافة أصل جديد",
+    "all": "الكل",
+    "in_stock": "في المخزن",
+    "assigned": "اصل مستخدم",
+    "maintenance": "صيانة",
+    "table": {
+      "asset_code": "رقم الاصل",
+      "category": "الفئة",
+      "brand_model": "وصف الاصل والموديل",
+      "serial": "الرقم التسلسلي",
+      "status": "الحالة"
+    },
+    "status": {
+      "in_stock": "في المخزن",
+      "assigned": "اصل مستخدم",
+      "maintenance": "صيانة",
+      "retired": "متقاعد",
+      "scrapped": "خردة"
+    },
+    "modal": {
+      "add_title": "إضافة أصل جديد",
+      "edit_title": "تعديل الأصل",
+      "asset_code": "رقم الاصل (يتم توليده تلقائياً إذا كان فارغاً)",
+      "account_code": "كود الحساب",
+      "select_code": "اختر الكود...",
+      "category": "اسم الفئة",
+      "auto_filled": "يُملأ تلقائياً من الكود",
+      "live_preview": "معاينة رقم الاصل المباشر",
+      "brand": "وصف الاصل",
+      "model": "الموديل",
+      "serial": "الرقم التسلسلي",
+      "specs": "المواصفات",
+      "mac": "عنوان MAC",
+      "purchase_date": "تاريخ الشراء",
+      "warranty": "انتهاء الضمان",
+      "group": "المجموعة",
+      "select_group": "اختر المجموعة",
+      "status": "الحالة"
+    },
+    "filter_department": "تصفية حسب القسم",
+    "all_departments": "جميع الأقسام",
+    "view_assets": "عرض الجرد",
+    "filters": {
+      "all_companies": "كل الشركات",
+      "all_departments": "كل الأقسام"
+    },
+    "confirm": {
+      "status_change_from_assigned": "هذا الأصل مخصص حالياً. تغيير حالته إلى \"{{status}}\" سيؤدي تلقائياً إلى إزالته من الموظف/القسم الحالي وحذف سجل التخصيص. هل أنت متأكد من المتابعة؟"
+    }
+  },
+  "employees": {
+    "title": "دليل الموظفين",
+    "search_placeholder": "البحث بالاسم، الكود، الإدارة...",
+    "add_employee": "إضافة موظف",
+    "table": {
+      "name": "الاسم والهوية",
+      "contact": "معلومات الاتصال",
+      "department": "الإدارة",
+      "position": "المسمى الوظيفي"
+    },
+    "modal": {
+      "add_title": "إضافة موظف جديد",
+      "edit_title": "تعديل بيانات الموظف",
+      "full_name": "الاسم الكامل",
+      "employee_code": "كود الموظف",
+      "department": "الإدارة",
+      "country": "الدولة",
+      "update_btn": "تحديث البيانات",
+      "placeholder": {
+        "full_name": "فلان الفلاني",
+        "employee_code": "EMP001",
+        "department": "تقنية المعلومات، الموارد البشرية، المالية",
+        "country": "الولايات المتحدة، ألمانيا، إلخ."
+      }
+    },
+    "view_assets": {
+      "title": "الأصول",
+      "count_label": "الأصول المكلفة",
+      "no_assets": "لم يتم تكليف أي أصول بعد",
+      "close": "إغلاق",
+      "view_btn": "عرض الأصول"
+    },
+    "delete_confirm": "هل أنت متأكد أنك تريد حذف \"{{name}}\"؟ سيؤدي هذا أيضاً إلى حذف جميع سجلات التكليف الخاصة به.",
+    "add_success": "تم إضافة الموظف بنجاح",
+    "delete_success": "تم حذف الموظف بنجاح",
+    "loading_employees": "جاري تحميل الموظفين..."
+  },
+  "requests": {
+    "title": "طلبات الأصول",
+    "history_title": "سجل الطلبات",
+    "history_subtitle": "إدارة طلبات الأقسام الداخلية لنظام OSSD",
+    "add_request": "إنشاء طلب جديد",
+    "search_placeholder": "البحث حسب الموظف أو الأصل...",
+    "items_count": "تم طلب {{count}} عناصر",
+    "inventory_verification": "التحقق من المخزون",
+    "table": {
+      "request_id": "رقم الطلب",
+      "requester": "صاحب الطلب",
+      "items": "العناصر",
+      "requested_at": "تاريخ الطلب",
+      "status": "الحالة"
+    },
+    "status_labels": {
+      "all": "الكل",
+      "pending_dept": "في انتظار موافقة القسم",
+      "pending_it": "موافقة إدارة الأصول",
+      "pending_director": "في انتظار موافقة المدير",
+      "pending_oosd": "في انتظار موافقة OOSD",
+      "approved": "تمت الموافقة",
+      "handed_over": "تم التسليم",
+      "rejected": "مرفوض"
+    },
+    "stock_status": {
+      "in_stock": "في المخزن",
+      "to_buy": "للشراء"
+    },
+    "modal": {
+      "add_title": "إنشاء طلب نظام OSSD جديد",
+      "edit_title": "تعديل الطلب: {{number}}",
+      "recipient_name": "اسم المستلم",
+      "date_receive": "تاريخ الاستلام",
+      "site_location": "الموقع / المكان",
+      "assigned_dept": "القسم المخصص",
+      "assigned_unit": "الوحدة المخصصة",
+      "not_assigned": "غير مخصص",
+      "requested_items": "العناصر المطلوبة",
+      "add_item": "إضافة عنصر",
+      "item_desc": "وصف العنصر",
+      "unit": "الوحدة",
+      "qty": "الكمية",
+      "remarks": "ملاحظات",
+      "is_asset": "أصل؟",
+      "create_save": "إنشاء وحفظ",
+      "update_request": "تحديث الطلب",
+      "no_items": "لم يتم إضافة أي عناصر بعد",
+      "max_items_reached": "تم الوصول للحد الأقصى (5 عناصر) لكل طلب",
+      "submit": "تقديم الطلب"
+    },
+    "validation": {
+      "limit_error": "يمكنك طلب ما يصل إلى 5 عناصر فقط في المرة الواحدة.",
+      "verify_stock": "يرجى التحقق من حالة المخزون لجميع العناصر أولاً"
+    },
+    "confirm": {
+      "reject": "هل أنت متأكد أنك تريد رفض هذا الطلب؟",
+      "delete": "حذف هذا الطلب؟ لا يمكن التراجع عن هذا الإجراء."
+    },
+    "add_success": "تم إنشاء الطلب بنجاح",
+    "update_success": "تم تحديث الطلب بنجاح",
+    "approve_success": "تمت الموافقة على الطلب",
+    "reject_success": "تم رفض الطلب",
+    "delete_success": "تم حذف الطلب بنجاح",
+    "status_updated": "تم تحديث حالة {{name}}",
+    "loading_requests": "جاري تحميل الطلبات...",
+    "no_requests": "لا توجد طلبات"
+  },
+  "assignments": {
+    "title": "تكليفات الأصول",
+    "search_placeholder": "البحث حسب الموظف، الكود، الرقم التسلسلي...",
+    "filter": {
+      "placeholder": "تصفية حسب الهدف (موظف/قسم)...",
+      "all": "جميع التكليفات",
+      "employees_group": "الموظفين",
+      "departments_group": "الأقسام والمكاتب",
+      "all_employees": "جميع الموظفين",
+      "all_departments": "جميع الأقسام"
+    },
+    "add_assignment": "تكليف جديد",
+    "table": {
+      "employee": "الموظف",
+      "asset": "معلومات الأصل",
+      "status": "الحالة",
+      "date": "التاريخ"
+    },
+    "status": {
+      "active": "نشط",
+      "returned": "تم الإرجاع"
+    },
+    "modal": {
+      "add_title": "تكليف أصل جديد",
+      "edit_title": "تعديل التكليف",
+      "assign_to_employee": "لموظف",
+      "assign_to_department": "لقسم / مكتب",
+      "employee_select": "الموظف",
+      "employee_placeholder": "ابحث عن اسم الموظف أو الكود...",
+      "asset_select": "الأصل",
+      "asset_placeholder": "ابحث عن الكود، وصف الاصل أو الموديل...",
+      "asset_immutable": "لا يمكن تغيير الأصل. احذف وأنشئ واحداً جديداً إذا لزم الأمر.",
+      "accountable": "المسؤول الأول",
+      "responsible": "المسؤول المباشر",
+      "company": "الشركة / المؤسسة",
+      "group_company": "المجموعة / الشركة",
+      "select_group": "اختر المجموعة",
+      "select_office": "اختر المكتب (اختياري)",
+      "select_dept": "اختر القسم (اختياري)",
+      "select_unit": "اختر الوحدة (اختياري)",
+      "department": "القسم",
+      "unit_division": "الوحدة / القسم",
+      "sub_location": "الموقع الفرعي",
+      "request_no": "رقم الطلب",
+      "request_placeholder": "مثال: REQ-2026-001",
+      "optional": "(اختياري)",
+      "notes": "ملاحظات الحالة",
+      "notes_placeholder": "أي ملاحظات حول حالة الجهاز...",
+      "cancel": "إلغاء",
+      "submit_add": "تأكيد التكليف",
+      "submit_edit": "تحديث التكليف"
+    },
+    "confirm": {
+      "delete": "هل أنت متأكد من حذف سجل التخصيص هذا؟ سيؤدي ذلك إلى استعادة حالة الأصل إذا كان نشطاً.",
+      "return": "هل أنت متأكد من إعادة هذا الأصل؟ سيؤدي ذلك إلى حذف سجل التخصيص النشط وتمييز الأصل كـ متوفر."
+    },
+    "add_success": "تم تكليف الأصل بنجاح",
+    "update_success": "تم تحديث التكليف بنجاح",
+    "return_success": "تم إرجاع الأصل بنجاح",
+    "delete_success": "تم حذف التكليف بنجاح",
+    "loading_assignments": "جاري تحميل التكليفات...",
+    "no_assignments": "لا توجد تكليفات"
+  },
+  "users": {
+    "title": "إدارة المستخدمين",
+    "subtitle": "حسابات النظام",
+    "description": "إدارة الوصول والأدوار الهيكلية للنظام",
+    "add_user": "إنشاء مستخدم جديد",
+    "table": {
+      "user": "المستخدم",
+      "role": "الدور",
+      "group": "المجموعة",
+      "dept_unit": "القسم / الوحدة"
+    },
+    "modal": {
+      "add_title": "إنشاء مستخدم جديد",
+      "edit_title": "تعديل المستخدم",
+      "full_name": "الاسم الكامل",
+      "email": "البريد الإلكتروني",
+      "password": "كلمة المرور",
+      "password_hint": "(اتركه فارغاً للحفاظ على الحالي)",
+      "role": "دور النظام",
+      "group": "المجموعة",
+      "department": "القسم",
+      "unit": "الوحدة",
+      "select_group": "اختر المجموعة...",
+      "select_dept": "اختر القسم...",
+      "select_unit": "اختر الوحدة...",
+      "cancel": "إلغاء",
+      "save": "حفظ المستخدم",
+      "permissions_title": "الأذونات والوصول",
+      "can_view_assets": "عرض الأصول والمخزون",
+      "can_view_employees": "عرض دليل الموظفين",
+      "can_view_assignments": "عرض تكليفات الأصول",
+      "can_view_reports": "الوصول إلى التقارير",
+      "can_approve_dept": "الموافقة كرئيس قسم",
+      "can_approve_oosd": "الموافقة كـ OOSD",
+      "can_approve_asset_mgr": "الموافقة كـ نظام OSSD",
+      "can_manage_users": "إدارة مستخدمي النظام",
+      "can_edit_assets": "تعديل الأصول والمخزون",
+      "can_edit_employees": "تعديل دليل الموظفين",
+      "can_edit_assignments": "تعديل تكليفات الأصول",
+      "can_view_archive": "عرض الأرشيف",
+      "can_manage_archive": "إدارة الأرشيف (توليد الأكواد)",
+      "can_edit_archive": "تعديل وثائق الأرشيف",
+      "can_view_store": "عرض المخزن / التوريدات",
+      "can_manage_store": "إدارة المخزن (إضافة/تحويل)",
+      "can_view_vehicles": "عرض المركبات والصيانة",
+      "can_edit_vehicles": "إدارة المركبات والصيانة",
+      "can_manage_organization": "إدارة هيكل المؤسسة"
+    },
+    "roles": {
+      "UNIT_MEMBER": "عضو وحدة",
+      "DEPT_HEAD": "رئيس قسم",
+      "ASSET_MANAGER": "نظام OSSD",
+      "HEAD_DIRECTOR": "المدير العام",
+      "OOSD": "OOSD (الدعم التشغيلي)",
+      "ADMIN": "مدير النظام",
+      "SUPER_ADMIN": "مدير النظام",
+      "HR_MANAGER": "مدير الموارد البشرية",
+      "EMPLOYEE": "موظف عام",
+      "PERSONNEL": "مسؤول شؤون الموظفين",
+      "HEAD_DEPARTMENT": "رئيس قسم",
+      "HEAD_UNIT": "رئيس وحدة",
+      "ARCHIVIST": "مسؤول الأرشيف"
+    },
+    "delete_confirm": "حذف هذا المستخدم؟",
+    "add_success": "تم إنشاء المستخدم بنجاح",
+    "update_success": "تم تحديث المستخدم بنجاح",
+    "delete_success": "تم حذف المستخدم",
+    "loading_users": "جاري تحميل المستخدمين..."
+  },
+  "organization": {
+    "title": "إدارة المؤسسة",
+    "subtitle": "تكوين هيكل المجموعات، الأقسام، والوحدات الخاصة بك.",
+    "groups": {
+      "title": "المجموعات",
+      "placeholder": "اسم المجموعة الجديد",
+      "counts": "{{depts}} أقسام • {{users}} مستخدمين"
+    },
+    "departments": {
+      "title": "الأقسام",
+      "placeholder": "اسم القسم الجديد",
+      "select_group": "اختر المجموعة...",
+      "counts": "{{units}} وحدات"
+    },
+    "units": {
+      "title": "الوحدات",
+      "placeholder": "اسم الوحدة الجديد",
+      "select_dept": "اختر القسم..."
+    },
+    "companies": {
+      "title": "الشركات",
+      "placeholder": "اسم الشركة الجديد",
+      "code": "رمز الشركة"
+    },
+    "offices": {
+      "title": "المكاتب",
+      "placeholder": "اسم المكتب الجديد",
+      "select_group": "اختر المجموعة...",
+      "code": "رمز المكتب",
+      "edit_title": "تعديل بيانات المكتب",
+      "name_label": "اسم المكتب"
+    },
+    "get_started": {
+      "title": "ابدأ الآن",
+      "description": "ابدأ بإنشاء مجموعتك الأولى، ثم أضف الأقسام والوحدات تحتها."
+    },
+    "confirm_delete": "هل أنت متأكد؟ قد يؤثر هذا على المستخدمين المسندين إلى هذا الكيان.",
+    "delete_error": "تعذر الحذف. قد يحتوي على كيانات تابعة أو مستخدمين مسندين.",
+    "load_error": "فشل تحميل بيانات المؤسسة",
+    "create_success": {
+      "group": "تم إنشاء المجموعة",
+      "dept": "تم إنشاء القسم",
+      "unit": "تم إنشاء الوحدة",
+      "company": "تم إنشاء الشركة",
+      "office": "تم إنشاء المكتب"
+    },
+    "update_success": {
+      "group": "تم تحديث المجموعة بنجاح",
+      "dept": "تم تحديث القسم بنجاح",
+      "unit": "تم تحديث الوحدة بنجاح",
+      "company": "تم تحديث الشركة بنجاح",
+      "office": "تم تحديث المكتب بنجاح"
+    },
+    "delete_success": "تم الحذف بنجاح"
+  },
+  "reports": {
+    "title": "التقارير والتحليلات",
+    "config_title": "تكوين التقرير",
+    "start_date": "تاريخ البدء",
+    "end_date": "تاريخ الانتهاء",
+    "this_month": "هذا الشهر",
+    "last_month": "الشهر الماضي",
+    "clear_filters": "مسح الفلاتر",
+    "assignment_report": {
+      "title": "القائمة الرئيسية للتكليفات",
+      "description": "تقرير Excel مفصل يحتوي على أسماء الموظفين، تفاصيل الأجهزة، الأرقام التسلسلية، وتواريخ التكليف.",
+      "btn_export": "تصدير ملف Excel (.xlsx)",
+      "generating": "جاري التوليد..."
+    },
+    "inventory_audit": {
+      "title": "تدقيق المخزون",
+      "description": "قريباً: تدقيق كامل للمخزون الحالي مقابل العناصر المكلفة.",
+      "locked": "مغلق"
+    },
+    "department_summary": {
+      "title": "توزيع الأصول حسب القسم / المكتب",
+      "description": "عدد الأصول وتفاصيل الفئات لكل قسم أو مكتب",
+      "table": {
+        "department": "القسم / المكتب",
+        "total_assets": "إجمالي الأصول",
+        "categories": "الفئات"
+      }
+    },
+    "export_success": "تم تصدير التقرير بنجاح",
+    "export_error": "فشل تصدير التقرير"
+  },
+  "store": {
+    "tabs": {
+      "invoices": "عرض الفواتير",
+      "items": "المواد المتوفرة",
+      "handovers": "عمليات التسليم",
+      "moves": "سجل المواد",
+      "requests": "طلبات التسليم"
+    },
+    "history": {
+      "no_history": "لا يوجد سجلات",
+      "no_history_desc": "لم يتم العثور على أي سجلات صرف للمواد"
+    },
+    "requests": {
+      "no_requests": "لا يوجد طلبات",
+      "no_requests_desc": "جميع الطلبات قد تم تسليمها أو لا توجد طلبات معتمدة حالياً",
+      "fulfill": "إكمال التسليم"
+    }
+  }
+}

@@ -5,7 +5,31 @@ interface User {
     id: string;
     fullName: string;
     email: string;
-    role: 'ADMIN' | 'STAFF';
+    role: 'ADMIN' | 'ASSET_MANAGER' | 'DEPT_HEAD' | 'UNIT_MEMBER' | 'OOSD' | 'HEAD_DIRECTOR' | 'ARCHIVIST' | 'SUPER_ADMIN' | 'HR_MANAGER' | 'PERSONNEL';
+    department?: string | null;
+    unit?: string | null;
+    groupId?: string | null;
+    departmentId?: string | null;
+    unitId?: string | null;
+    canViewAssets?: boolean;
+    canViewEmployees?: boolean;
+    canViewAssignments?: boolean;
+    canViewReports?: boolean;
+    canApproveAsDeptHead?: boolean;
+    canApproveAsOOSD?: boolean;
+    canApproveAsAssetManager?: boolean;
+    canManageUsers?: boolean;
+    canEditAssets?: boolean;
+    canEditEmployees?: boolean;
+    canEditAssignments?: boolean;
+    canViewArchive?: boolean;
+    canManageArchive?: boolean;
+    canEditArchive?: boolean;
+    canViewStore?: boolean;
+    canManageStore?: boolean;
+    canViewVehicles?: boolean;
+    canEditVehicles?: boolean;
+    canManageOrganization?: boolean;
 }
 
 interface AuthContextType {

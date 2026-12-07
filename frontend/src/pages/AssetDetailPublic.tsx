@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import axios from 'axios';
-import { Package, Tag, Calendar, ShieldCheck, Box, User } from 'lucide-react';
+import { Package, Tag, Calendar, ShieldCheck, Box, User, MapPin } from 'lucide-react';
 
 const AssetDetailPublic = () => {
     const { id } = useParams();
@@ -13,11 +13,12 @@ const AssetDetailPublic = () => {
         const fetchAsset = async () => {
             try {
                 // Use absolute URL from env if possible, or just relative if on same domain
-                const apiUrl = import.meta.env.VITE_API_URL || 'http://192.168.1.195:5000/api';
+                const apiUrl = import.meta.env.VITE_API_URL || '/api';
                 const { data } = await axios.get(`${apiUrl}/assets/public/${id}`);
                 setAsset(data);
             } catch (err: any) {
-                setError(err.response?.data?.message || 'Asset not found');
+                console.error('Error fetching asset details:', err);
+                setError(err.response?.data?.message || err.message || 'Asset not found');
             } finally {
                 setLoading(false);
             }
@@ -66,7 +67,7 @@ const AssetDetailPublic = () => {
                         <div className="w-20 h-20 bg-white/10 backdrop-blur-md rounded-3xl flex items-center justify-center mb-6 border border-white/10">
                             <Package className="w-10 h-10 text-white" />
                         </div>
-                        <h1 className="text-3xl font-black text-white tracking-tighter mb-2 italic">IT ASSET TRACKER</h1>
+                        <h1 className="text-3xl font-black text-white tracking-tighter mb-2 italic">ASSESTS MANGMEENT</h1>
                         <div className={`px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-[0.2em] shadow-lg ${getStatusColor(asset.status)}`}>
                             {asset.status.replace('_', ' ')}
                         </div>
@@ -127,12 +128,30 @@ const AssetDetailPublic = () => {
                             {asset.status === 'ASSIGNED' && asset.assignments?.[0] && (
                                 <div className="flex items-center gap-5 p-4 rounded-2xl bg-blue-50 border border-blue-100 transition-all hover:border-blue-200">
                                     <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-sm">
-                                        <User className="w-5 h-5 text-blue-500" />
+                                        {asset.assignments[0].employee ? <User className="w-5 h-5 text-blue-500" /> : <ShieldCheck className="w-5 h-5 text-blue-500" />}
                                     </div>
                                     <div>
-                                        <p className="text-[10px] font-bold text-blue-400 uppercase tracking-wider">Currently Assigned To</p>
-                                        <p className="text-lg font-bold text-slate-900">{asset.assignments[0].employee.fullName}</p>
-                                        <p className="text-[10px] font-medium text-slate-500 uppercase">{asset.assignments[0].employee.department}</p>
+                                        <p className="text-[10px] font-bold text-blue-400 uppercase tracking-wider">
+                                            {asset.assignments[0].employee ? 'Currently Assigned To' : 'Assigned to Entity'}
+                                        </p>
+                                        <p className="text-lg font-bold text-slate-900">
+                                            {asset.assignments[0].employee?.fullName || asset.assignments[0].department || 'Internal Department'}
+                                        </p>
+                                        <p className="text-[10px] font-medium text-slate-500 uppercase">
+                                            {asset.assignments[0].employee?.department || asset.assignments[0].unit || ''}
+                                        </p>
+                                    </div>
+                                </div>
+                            )}
+
+                            {asset.assignments?.[0]?.subLocation && (
+                                <div className="flex items-center gap-5 p-4 rounded-2xl bg-emerald-50 border border-emerald-100 transition-all hover:border-emerald-200">
+                                    <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-sm">
+                                        <MapPin className="w-5 h-5 text-emerald-500" />
+                                    </div>
+                                    <div>
+                                        <p className="text-[10px] font-bold text-emerald-500 uppercase tracking-wider">Sub Location</p>
+                                        <p className="text-lg font-bold text-slate-900">{asset.assignments[0].subLocation}</p>
                                     </div>
                                 </div>
                             )}
@@ -141,14 +160,14 @@ const AssetDetailPublic = () => {
                         {/* Footer Info */}
                         <div className="pt-6 border-t border-slate-100 flex flex-col items-center text-center">
                             <p className="text-[10px] font-medium text-slate-400 leading-relaxed uppercase tracking-tighter">
-                                This information is verified and retrieved directly from the IPH IT Asset Management System.
+                                This information is verified and retrieved directly from the ASSESTS MANGMEENT System.
                             </p>
                         </div>
                     </div>
                 </div>
-                
+
                 <div className="p-8 text-center text-slate-300 text-[10px] font-black tracking-[0.3em] uppercase">
-                    &copy; 2026 IPH IT Department
+                    &copy; 2026 ASSESTS MANGMEENT
                 </div>
             </div>
         </div>

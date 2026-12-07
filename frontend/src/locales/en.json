@@ -1,0 +1,502 @@
+{
+  "common": {
+    "dashboard": "Dashboard",
+    "assets": "Assets",
+    "employees": "Employees",
+    "assignments": "Assignments",
+    "requests": "Asset Requests",
+    "reports": "Reports",
+    "organization": "Organization",
+    "users": "Users",
+    "archive": "Document Archive",
+    "store": "Store / Inventory",
+    "author": "Author / Created By",
+    "author_placeholder": "Enter author name...",
+    "doc_title": "Document Title",
+    "doc_title_placeholder": "Enter document title...",
+    "doc_type": "Document Type",
+    "select_type": "Select Type",
+    "office": "Office",
+    "department": "Department",
+    "unit": "Unit",
+    "optional": "(Optional)",
+    "generate_code": "Generate New Code",
+    "logout": "Logout",
+    "search": "Search...",
+    "main": "Main",
+    "global_search": "Global search...",
+    "vehicles": "Vehicles & Maintenance",
+    "add": "Add",
+    "edit": "Edit",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "save": "Save",
+    "loading": "Loading...",
+    "actions": "Actions",
+    "status": "Status",
+    "active": "Active",
+    "error_occurred": "An error occurred",
+    "management": "Management",
+    "asset_management": "Asset Management",
+    "staff_only": "Staff Only",
+    "asset_management_title": "OSSD SYSTEM"
+  },
+  "login": {
+    "title": "OSSD SYSTEM",
+    "subtitle": "Sign in to manage company assets",
+    "email_label": "Email Address",
+    "email_placeholder": "Enter your email",
+    "password_label": "Password",
+    "password_placeholder": "••••••••",
+    "sign_in": "Sign In",
+    "staff_only": "IT Department Staff Only",
+    "success": "Login successful",
+    "error": "Login failed"
+  },
+  "dashboard": {
+    "title": "IT Asset Dashboard",
+    "total_assets": "Total Assets",
+    "in_stock": "In Stock",
+    "assigned": "Assigned",
+    "maintenance": "Maintenance",
+    "system_dashboard": "System Dashboard",
+    "dashboard_overview": "Dashboard Overview",
+    "welcome_prefix": "Hello, ",
+    "welcome_full_access": "Here's the latest overview of the entire IT infrastructure and recent assignments.",
+    "welcome_limited_access": "Track your asset requests and stay updated with the latest organizational activities.",
+    "create_request": "Create Request",
+    "recent_assignments": "Recent Assignments",
+    "recent_activities": "Recent Activities",
+    "asset_code": "Asset Code",
+    "employee": "Employee",
+    "date": "Date",
+    "system_status": "System Status",
+    "process_tracking": "Process & Tracking Status",
+    "network_status": "Network Status",
+    "db_sync": "DB Synchronicity",
+    "approval_service": "Approval Service",
+    "need_assistance": "Need Assistance?",
+    "assistance_text": "If you have any issues with your IT assets or requests, please contact the IT support team directly.",
+    "contact_it": "Contact IT Support",
+    "no_activities": "Your recent requests and activities will appear here.",
+    "view_history": "View Request History",
+    "welcome_header": "WELCOME TO OSSD SYSTEM",
+    "loading_experience": "Loading experience...",
+    "system_label": "OSSD ASSET SYSTEM",
+    "banner_desc_admin": "Monitor your organizational asset portfolio, track movements, and manage supply vouchers all in one place.",
+    "banner_desc_user": "Access your tools, requests, and personal assigned equipment from your dashboard.",
+    "latest_update": "Latest asset update",
+    "live_updates_from_system": "Live updates from system",
+    "monitoring_subtitle": "System architecture health check and live monitoring.",
+    "stable": "Stable",
+    "activity_type": "Type",
+    "details": "Activity Details"
+  },
+  "assets": {
+    "title": "Asset Inventory",
+    "search_placeholder": "Search by code, brand, serial...",
+    "filter": "Filter",
+    "export_excel": "Export Excel",
+    "add_new_asset": "Add New Asset",
+    "all": "All",
+    "in_stock": "In Stock",
+    "assigned": "Assigned",
+    "maintenance": "Maintenance",
+    "table": {
+      "asset_code": "Asset Code",
+      "category": "Category",
+      "brand_model": "Brand & Model",
+      "serial": "Serial Number",
+      "status": "Status"
+    },
+    "status": {
+      "in_stock": "In Stock",
+      "assigned": "Assigned",
+      "maintenance": "Maintenance",
+      "retired": "Retired",
+      "scrapped": "Scrapped"
+    },
+    "modal": {
+      "add_title": "Add New Asset",
+      "edit_title": "Edit Asset",
+      "asset_code": "Asset Code (Auto-generates if empty)",
+      "account_code": "Account Code",
+      "select_code": "Select Code...",
+      "category": "Category Name",
+      "auto_filled": "Auto-filled from code",
+      "live_preview": "Live Asset Code Preview",
+      "brand": "Brand",
+      "model": "Model",
+      "serial": "Serial Number",
+      "specs": "Specifications",
+      "mac": "MAC Address",
+      "purchase_date": "Purchase Date",
+      "warranty": "Warranty Expiry",
+      "group": "Group",
+      "select_group": "Select Group",
+      "status": "Status"
+    },
+    "filter_department": "Filter by Department",
+    "all_departments": "All Departments",
+    "view_assets": "View Inventory",
+    "filters": {
+      "all_companies": "All Companies",
+      "all_departments": "All Departments"
+    },
+    "confirm": {
+      "status_change_from_assigned": "This asset is currently assigned. Changing its status to \"{{status}}\" will automatically REMOVE it from the current employee/department and delete the assignment record. Are you sure you want to proceed?"
+    }
+  },
+  "employees": {
+    "title": "Employee Directory",
+    "search_placeholder": "Search by name, code, division...",
+    "add_employee": "Add Employee",
+    "table": {
+      "name": "Name & ID",
+      "contact": "Contact info",
+      "department": "Division",
+      "position": "Position"
+    },
+    "modal": {
+      "add_title": "Add New Employee",
+      "edit_title": "Edit Employee",
+      "full_name": "Full Name",
+      "employee_code": "Employee Code",
+      "department": "Division",
+      "country": "Country",
+      "update_btn": "Update Employee",
+      "placeholder": {
+        "full_name": "John Doe",
+        "employee_code": "EMP001",
+        "department": "IT, HR, Finance",
+        "country": "USA, Germany, etc."
+      }
+    },
+    "view_assets": {
+      "title": "Assets",
+      "count_label": "Assigned Assets",
+      "no_assets": "No assets assigned yet",
+      "close": "Close",
+      "view_btn": "View Assets"
+    },
+    "delete_confirm": "Are you sure you want to delete \"{{name}}\"? This will also delete all their assignment history.",
+    "add_success": "Employee added successfully",
+    "delete_success": "Employee deleted successfully",
+    "loading_employees": "Loading employees..."
+  },
+  "requests": {
+    "title": "Asset Requests",
+    "history_title": "Requests History",
+    "history_subtitle": "Manage internal department requests for OSSD SYSTEM",
+    "add_request": "Create New Request",
+    "search_placeholder": "Search by employee or asset...",
+    "items_count": "{{count}} items requested",
+    "inventory_verification": "Inventory Verification",
+    "table": {
+      "request_id": "Request ID",
+      "requester": "Requester",
+      "items": "Items",
+      "requested_at": "Requested At",
+      "status": "Status"
+    },
+    "status_labels": {
+      "all": "All",
+      "pending_dept": "Pending Dept. Approval",
+      "pending_it": "Asset Management Approval",
+      "pending_director": "Pending Director Approval",
+      "pending_oosd": "Pending OOSD Approval",
+      "approved": "Approved",
+      "handed_over": "Handed Over",
+      "rejected": "Rejected"
+    },
+    "stock_status": {
+      "in_stock": "In Stock",
+      "to_buy": "To Buy"
+    },
+    "modal": {
+      "add_title": "Create New OSSD SYSTEM Request",
+      "edit_title": "Edit Request: {{number}}",
+      "recipient_name": "Recipient Name",
+      "date_receive": "Date of Receive",
+      "site_location": "Site / Location",
+      "assigned_dept": "Assigned Department",
+      "assigned_unit": "Assigned Unit",
+      "not_assigned": "Not Assigned",
+      "requested_items": "Requested Items",
+      "add_item": "Add Item",
+      "item_desc": "Item Description",
+      "unit": "Unit",
+      "qty": "Qty",
+      "remarks": "Remarks",
+      "is_asset": "Asset?",
+      "create_save": "Create & Save",
+      "update_request": "Update Request",
+      "no_items": "No items added yet",
+      "max_items_reached": "Maximum 5 items per request reached",
+      "submit": "Submit Request"
+    },
+    "validation": {
+      "limit_error": "You can only request up to 5 items at once.",
+      "verify_stock": "Please verify the stock status for all items first"
+    },
+    "confirm": {
+      "reject": "Are you sure you want to reject this request?",
+      "delete": "Delete this request? This cannot be undone."
+    },
+    "add_success": "Request created successfully",
+    "update_success": "Request updated successfully",
+    "approve_success": "Request approved",
+    "reject_success": "Request rejected",
+    "delete_success": "Request deleted",
+    "status_updated": "{{name}} status updated",
+    "loading_requests": "Loading requests...",
+    "no_requests": "No requests found"
+  },
+  "assignments": {
+    "title": "Asset Assignments",
+    "search_placeholder": "Search by employee, code, serial...",
+    "filter": {
+      "placeholder": "Filter by Target (Employee/Dept)...",
+      "all": "All Assignments",
+      "employees_group": "Employees",
+      "departments_group": "Departments & Offices",
+      "all_employees": "All Employees",
+      "all_departments": "All Departments"
+    },
+    "add_assignment": "New Assignment",
+    "table": {
+      "employee": "Employee",
+      "asset": "Asset Info",
+      "status": "Status",
+      "date": "Date"
+    },
+    "status": {
+      "active": "Active",
+      "returned": "Returned"
+    },
+    "modal": {
+      "add_title": "Assign New Asset",
+      "edit_title": "Edit Assignment",
+      "assign_to_employee": "To Employee",
+      "assign_to_department": "To Dept / Office",
+      "employee_select": "Employee",
+      "employee_placeholder": "Search for employee name or code...",
+      "asset_select": "Asset",
+      "asset_placeholder": "Search for code, brand or model...",
+      "asset_immutable": "Asset cannot be changed. Delete and create new if needed.",
+      "accountable": "Accountable",
+      "responsible": "Responsible",
+      "company": "Company",
+      "group_company": "Group / Company",
+      "select_group": "Select Group",
+      "select_office": "Select Office (Optional)",
+      "select_dept": "Select Department (Optional)",
+      "select_unit": "Select Unit (Optional)",
+      "department": "Department",
+      "unit_division": "Unit / Division",
+      "sub_location": "Sub Location",
+      "request_no": "Request No.",
+      "request_placeholder": "e.g. REQ-2026-001",
+      "optional": "(optional)",
+      "notes": "Condition Notes",
+      "notes_placeholder": "Any notes about the device condition...",
+      "cancel": "Cancel",
+      "submit_add": "Confirm Assignment",
+      "submit_edit": "Update Assignment"
+    },
+    "confirm": {
+        "delete": "Are you sure you want to delete this assignment record? This will revert the asset status if it was active.",
+        "return": "Are you sure you want to return this asset? This will DELETE the active assignment record and mark the asset as In Stock."
+    },
+    "add_success": "Asset assigned successfully",
+    "update_success": "Assignment updated successfully",
+    "return_success": "Asset returned successfully",
+    "delete_success": "Assignment deleted successfully",
+    "loading_assignments": "Loading assignments...",
+    "no_assignments": "No assignments found"
+  },
+  "vehicles": {
+    "title": "Vehicles",
+    "add_vehicle": "Add Vehicle",
+    "table": {
+      "plate": "Plate Number",
+      "model": "Model",
+      "driver": "Driver"
+    }
+  },
+  "archive": "Archive",
+  "maintenance": "Maintenance",
+  "users": {
+    "title": "User Management",
+    "subtitle": "System Accounts",
+    "description": "Manage access and hierarchical roles for the system",
+    "add_user": "Create New User",
+    "table": {
+      "user": "User",
+      "role": "Role",
+      "group": "Group",
+      "dept_unit": "Dept / Unit"
+    },
+    "modal": {
+      "add_title": "Create New User",
+      "edit_title": "Edit User",
+      "full_name": "Full Name",
+      "email": "Email Address",
+      "password": "Password",
+      "password_hint": "(Leave blank to keep current)",
+      "role": "System Role",
+      "group": "Group",
+      "department": "Department",
+      "unit": "Unit",
+      "select_group": "Select Group...",
+      "select_dept": "Select Dept...",
+      "select_unit": "Select Unit...",
+      "cancel": "Cancel",
+      "save": "Save User",
+      "permissions_title": "Permissions & Access",
+      "can_view_assets": "View Assets & Inventory",
+      "can_view_employees": "View Employee Directory",
+      "can_view_assignments": "View Asset Assignments",
+      "can_view_reports": "Access Reports",
+      "can_approve_dept": "Approve as Dept Head",
+      "can_approve_oosd": "Approve as OOSD",
+      "can_approve_asset_mgr": "Approve as OSSD SYSTEM",
+      "can_manage_users": "Manage System Users",
+      "can_edit_assets": "Edit Assets & Inventory",
+      "can_edit_employees": "Edit Employee Directory",
+      "can_edit_assignments": "Edit Asset Assignments",
+      "can_view_archive": "View Archive",
+      "can_manage_archive": "Manage Archive (Generate Codes)",
+      "can_edit_archive": "Edit Archived Documents",
+      "can_view_store": "View Store / Inventory",
+      "can_manage_store": "Manage Store (Add/Convert)",
+      "can_view_vehicles": "View Vehicles & Maintenance",
+      "can_edit_vehicles": "Manage Vehicles & Maintenance",
+      "can_manage_organization": "Manage Organization Structure"
+    },
+    "roles": {
+        "UNIT_MEMBER": "Unit Member",
+        "DEPT_HEAD": "Department Head",
+        "ASSET_MANAGER": "OSSD SYSTEM",
+        "HEAD_DIRECTOR": "Head Director",
+        "OOSD": "OOSD (Operational Support)",
+        "ADMIN": "System Administrator",
+        "SUPER_ADMIN": "System Administrator",
+        "HR_MANAGER": "HR Manager",
+        "EMPLOYEE": "General Employee",
+        "PERSONNEL": "Personnel Officer",
+        "HEAD_DEPARTMENT": "Department Head",
+        "HEAD_UNIT": "Unit Head",
+        "ARCHIVIST": "Archivist"
+    },
+    "delete_confirm": "Delete this user?",
+    "add_success": "User created successfully",
+    "update_success": "User updated successfully",
+    "delete_success": "User deleted",
+    "loading_users": "Loading users..."
+  },
+  "organization": {
+    "title": "Organization Management",
+    "subtitle": "Configure your Groups, Departments, and Units hierarchy.",
+    "groups": {
+        "title": "Groups",
+        "placeholder": "New Group Name",
+        "counts": "{{depts}} Depts • {{users}} Users"
+    },
+    "departments": {
+        "title": "Departments",
+        "placeholder": "New Dept Name",
+        "select_group": "Select Group...",
+        "counts": "{{units}} Units"
+    },
+    "units": {
+        "title": "Units",
+        "placeholder": "New Unit Name",
+        "select_dept": "Select Dept..."
+    },
+    "companies": {
+        "title": "Companies",
+        "placeholder": "New Company Name",
+        "code": "Company Code"
+    },
+    "offices": {
+        "title": "Offices",
+        "placeholder": "New Office Name",
+        "select_group": "Select Group...",
+        "code": "Office Code",
+        "edit_title": "Edit Office",
+        "name_label": "Office Name"
+    },
+    "get_started": {
+        "title": "Get Started",
+        "description": "Start by creating your first Group, then add Departments and Units under it."
+    },
+    "confirm_delete": "Are you sure? This may affect users assigned to this entity.",
+    "delete_error": "Could not delete. It may have children entities or users assigned.",
+    "load_error": "Failed to load organization data",
+    "create_success": {
+        "group": "Group created",
+        "dept": "Department created",
+        "unit": "Unit created",
+        "company": "Company created",
+        "office": "Office created"
+    },
+    "update_success": {
+        "group": "Group updated successfully",
+        "dept": "Department updated successfully",
+        "unit": "Unit updated successfully",
+        "company": "Company updated successfully",
+        "office": "Office updated successfully"
+    },
+    "delete_success": "Deleted successfully"
+  },
+  "reports": {
+    "title": "Reports & Analytics",
+    "config_title": "Report Configuration",
+    "start_date": "Start Date",
+    "end_date": "End Date",
+    "this_month": "This Month",
+    "last_month": "Last Month",
+    "clear_filters": "Clear Filters",
+    "assignment_report": {
+        "title": "Assignments Master List",
+        "description": "Detailed Excel report containing employee names, device details, serial numbers, and assignment dates.",
+        "btn_export": "Export Excel (.xlsx)",
+        "generating": "Generating..."
+    },
+    "inventory_audit": {
+        "title": "Inventory Audit",
+        "description": "Coming soon: A full audit of current stock vs assigned items.",
+        "locked": "Locked"
+    },
+    "department_summary": {
+        "title": "Dept / Office Distribution",
+        "description": "Asset count and category breakdown per department or office",
+        "table": {
+            "department": "Dept / Office",
+            "total_assets": "Total Assets",
+            "categories": "Categories"
+        }
+    },
+    "export_success": "Report exported successfully",
+    "export_error": "Failed to export report"
+  },
+  "store": {
+    "tabs": {
+      "invoices": "Invoices View",
+      "items": "Available Items",
+      "handovers": "Handovers",
+      "moves": "Items History",
+      "requests": "Handover Requests"
+    },
+    "history": {
+      "no_history": "No History",
+      "no_history_desc": "No dispatched items found."
+    },
+    "requests": {
+      "no_requests": "No Pending Requests",
+      "no_requests_desc": "All approved requests have been fulfilled.",
+      "fulfill": "Fulfill Request"
+    }
+  }
+}

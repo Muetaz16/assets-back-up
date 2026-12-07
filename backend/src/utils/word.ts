@@ -9,8 +9,8 @@ const __dirname = path.dirname(__filename);
 
 export const generateRequestFormWord = async (data: any) => {
     try {
-        // Template path (using the TAGGED version we generated)
-        const templatePath = path.resolve('C:/Users/ASUS/OneDrive/Desktop/IT-ASSEST/frontend/src/assets/IPH REQUEST RECEIPT FORM (TAGGED).docx');
+        // Template path (using the relative path within the project)
+        const templatePath = path.join(process.cwd(), '../frontend/src/assets/IPH REQUEST RECEIPT FORM (TAGGED)_FIXED.docx');
 
         const content = fs.readFileSync(templatePath, 'binary');
         const zip = new PizZip(content);

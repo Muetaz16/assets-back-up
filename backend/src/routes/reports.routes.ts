@@ -8,6 +8,7 @@ router.use(authenticateToken);
 
 router.get('/export', reportsController.exportAssignments);
 router.get('/assets/export', reportsController.exportAssets);
+router.get('/departments', reportsController.getDepartmentSummary);
 
 export default router;
 
